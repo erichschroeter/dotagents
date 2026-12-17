@@ -21,7 +21,7 @@ uv run scripts/work_item.py show <id> [--save]
 uv run scripts/work_item.py comment <id> [text] [--file PATH] [--author NAME]
 ```
 
-- `list`: no filters = every item in the project. `--assignee me` uses the PAT owner; `--assignee none` finds unassigned items; any other value is matched verbatim (name or email). `--sprint` picks the nearest single iteration in that timeframe (current/future/past — one iteration, not a range). `--team` scopes to a team's area+iteration path (e.g. `OS`, `THT`, `Test Automation`); defaults to `OS` when `--sprint` is given without `--team`. `--format table` renders a fixed-width text table instead of a markdown table.
+- `list`: no filters = every item in the project. `--assignee me` uses the PAT owner; `--assignee none` finds unassigned items; any other value is matched verbatim (name or email). `--sprint` picks the nearest single iteration in that timeframe (current/future/past — one iteration, not a range). `--team` scopes to a team's area+iteration path (e.g. `OS`, `THT`, `Test Automation`); defaults to `IDS Platform Core` when `--sprint` is given without `--team`. `--format table` renders a fixed-width text table instead of a markdown table.
 - `show <id>`: prints the work item as markdown to stdout. `--save` adds YAML frontmatter and writes to `work-items/<id>-<slug-of-title>.md` instead of printing.
 - `comment <id> [text]`: appends a dated, attributed sub-section to the item's findings comment (creating it on first use). Text comes from the positional arg, else `--file`, else stdin (in that precedence). `--author` defaults to the OS username running the command — pass it explicitly for a nicer display name.
 

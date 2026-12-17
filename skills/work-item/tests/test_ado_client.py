@@ -110,9 +110,12 @@ class TestBuildWiql(unittest.TestCase):
         wiql = build_wiql(None, None, "OS", pat="x")
         self.assertIn("[System.AreaPath] UNDER 'AEPP\\OS'", wiql)
 
+    def test_default_team_matches_ids_platform_core(self):
+        self.assertEqual(ado_client.DEFAULT_TEAM, "IDS Platform Core")
+
     @patch("ado_client.resolve_iteration_path")
-    def test_sprint_without_team_defaults_to_os(self, mock_resolve):
-        mock_resolve.return_value = "AEPP\\OS\\Sprint 59"
+    def test_sprint_without_team_defaults_to_ids_platform_core(self, mock_resolve):
+        mock_resolve.return_value = "AEPP\\IDS Platform\\Sprint 3"
         build_wiql(None, "current", None, pat="x")
         mock_resolve.assert_called_once_with(ado_client.DEFAULT_TEAM, "current", "x")
 

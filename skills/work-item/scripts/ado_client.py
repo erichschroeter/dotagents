@@ -24,8 +24,8 @@ from typing import Any
 
 ORGANIZATION_URL = "https://dev.azure.com/bradycorp1"
 PROJECT = "AEPP"
-# Team whose sprint schedule anchors --sprint when --team is omitted (WI-003).
-DEFAULT_TEAM = "OS"
+# Team whose area and sprint schedule anchor --sprint when --team is omitted.
+DEFAULT_TEAM = "IDS Platform Core"
 # Plain-text marker (not an HTML comment -- those are silently stripped by
 # ADO's comment sanitizer, confirmed live: WI-005).
 FINDINGS_MARKER = "[work-item-skill:findings]"
